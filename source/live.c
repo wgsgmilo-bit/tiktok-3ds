@@ -19,6 +19,7 @@
 static struct {
     int up;
     int running;
+    volatile int starting;
     int shown;
     int serial;      // pictures received, so the decoder knows when to work
     int img_w, img_h;
@@ -40,13 +41,26 @@ static tjhandle tj;
 static void set_err(const char *s) {
     snprintf(S.err, sizeof(S.err), "%s", s);
     S.up = 0;
+    S.starting = 0;
 }
 
+// The address can take a moment after socInit. Wait for it, and say so when
+// Wi-Fi is off instead of showing 0.0.0.0 to the user.
 static const char *lan_ip(void) {
-    u32 ip = gethostid();
+    static char text[20];
+    u32 ip = 0;
+    for (int i = 0; i < 12; i++) {
+        ip = gethostid();
+        const unsigned char *b = (const unsigned char *)&ip;
+        if ((b[0] | b[1] | b[2] | b[3]) != 0 && b[0] != 127) break;
+        svcSleepThread(200 * 1000 * 1000LL);
+    }
+    const unsigned char *b = (const unsigned char *)&ip;
+    if ((b[0] | b[1] | b[2] | b[3]) == 0 || b[0] == 127) return NULL;
     struct in_addr a;
     a.s_addr = ip;
-    return inet_ntoa(a);
+    snprintf(text, sizeof(text), "%s", inet_ntoa(a));
+    return text;
 }
 
 // ------------------------------------------------------------------- requests
@@ -150,6 +164,7 @@ static void server_main(void *arg) {
     if (listen(fd, 4) < 0) { close(fd); set_err("cannot listen"); return; }
     srv_fd = fd;
     S.running = 1;
+    S.starting = 0;
 
     while (!srv_stop) {
         struct sockaddr_in from;
@@ -165,6 +180,7 @@ static void server_main(void *arg) {
     close(fd);
     srv_fd = -1;
     S.running = 0;
+    S.starting = 0;
 }
 
 // ---------------------------------------------------------------------- draw
@@ -231,6 +247,14 @@ void live_draw(Canvas *c) {
 void live_draw_status(Canvas *c) {
     c_clear(c, C_BLACK);
     c_text(c, 8, 8, "Real clips from your phone", C_WHITE, 2);
+    if (S.starting) {
+        c_text(c, 8, 40, "Starting the phone host...", C_CYAN, 1);
+        c_text(c, 8, 56, "This takes a few seconds.", C_GREY, 1);
+        c_text(c, 8, 84, "Keep Wi-Fi on and stay on", C_GREY, 1);
+        c_text(c, 8, 98, "the same network as the phone.", C_GREY, 1);
+        c_text(c, 8, 196, "B back to the feed.", C_GREY, 1);
+        return;
+    }
     if (!S.running) {
         c_text(c, 8, 36, "Server not started.", C_PINK, 1);
         if (S.err[0]) c_text_clip(c, 8, 52, c->w - 16, S.err, C_GREY, 1);
@@ -260,7 +284,8 @@ void live_draw_status(Canvas *c) {
 const char *live_url(void) { return S.url; }
 
 int live_start(void) {
-    if (S.running) return 1;
+    if (S.running || S.starting) return 1;
+    S.starting = 1;
     S.err[0] = 0;
     S.shown = 0;
     S.img_w = 0;
@@ -270,20 +295,39 @@ int live_start(void) {
     if (!soc_buf) {
         soc_buf = (u32 *)memalign(0x1000, 0x100000);
         if (!soc_buf) { set_err("no memory"); return 0; }
-        if (R_FAILED(socInit(soc_buf, 0x100000))) { set_err("no network"); return 0; }
+        if (R_FAILED(socInit(soc_buf, 0x100000))) { free(soc_buf); soc_buf = NULL; set_err("no network"); return 0; }
         LightLock_Init(&frame_lock);
         tj = tjInitDecompress();
-        if (!tj) { set_err("no jpeg decoder"); return 0; }
+        if (!tj) { free(soc_buf); soc_buf = NULL; set_err("no jpeg decoder"); return 0; }
     }
 
-    snprintf(S.url, sizeof(S.url), "http://%s:%d/", lan_ip(), PORT);
+    const char *ip = lan_ip();
+    if (!ip) { set_err("no Wi-Fi address - turn on Wi-Fi"); return 0; }
+
+    snprintf(S.url, sizeof(S.url), "http://%s:%d/", ip, PORT);
     S.up = 1;
-    S.running = 1;
     srv_stop = 0;
     srv_thread = threadCreate(server_main, NULL, 32 * 1024, 0x30, -2, false);
-    if (!srv_thread) { set_err("no thread"); S.running = 0; return 0; }
+    if (!srv_thread) { set_err("no thread"); return 0; }
     threadDetach(srv_thread);
     return 1;
+}
+
+int live_is_running(void) { return S.running; }
+int live_is_starting(void) { return S.starting; }
+
+// Start the host by itself, in the back, so the address is there before the
+// user looks for it. The 3DS keeps drawing while socInit runs.
+static void boot_host(void *arg) {
+    (void)arg;
+    live_start();
+}
+
+void live_autostart(void) {
+    static int tried;
+    if (tried) return;
+    tried = 1;
+    threadCreate(boot_host, NULL, 32 * 1024, 0x30, -2, true);
 }
 
 void live_stop(void) {
