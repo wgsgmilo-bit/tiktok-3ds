@@ -1,0 +1,19 @@
+Unable to find image 'devkitpro/devkitarm:latest' locally
+latest: Pulling from devkitpro/devkitarm
+59e22667830b: Pulling fs layer
+3c5026e520ae: Pulling fs layer
+ea5d3216df1f: Pulling fs layer
+74701f26999d: Pulling fs layer
+956ab3702a6f: Download complete
+59e22667830b: Download complete
+ea5d3216df1f: Download complete
+59e22667830b: Pull complete
+3c5026e520ae: Download complete
+74701f26999d: Download complete
+74701f26999d: Pull complete
+ea5d3216df1f: Pull complete
+3c5026e520ae: Pull complete
+Digest: sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
+Status: Downloaded newer image for devkitpro/devkitarm:latest
+bash: line 5: pacman: command not found
+bash: line 6: pacman: command not found
