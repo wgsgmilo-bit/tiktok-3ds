@@ -11,31 +11,39 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      DEVKITPRO: /opt/devkitpro
-      DEVKITARM: /opt/devkitpro/devkitARM
-      PATH: /opt/devkitpro/devkitARM/bin:/opt/devkitpro/tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     steps:
       - uses: actions/checkout@v4
 
-      - name: install devkitPro 3DS toolchain
+      # devkitPro's apt repo blocks datacenter IPs, so use the official image
+      # and add the packaging tools that the image does not ship.
+      - name: build inside the devkitARM image
         run: |
-          sudo apt-get update
-          sudo apt-get install -y wget gdebi-core
-          wget -q https://apt.devkitpro.org/install-devkitpro-pacman -O /tmp/install-dkp.sh
-          sudo bash /tmp/install-dkp.sh
-          sudo dkp-pacman -S --noconfirm --needed 3ds-dev
+          docker run --rm -v "$PWD:/work" -w /work devkitpro/devkitarm:latest bash -ec '
+            pacman -Sy --noconfirm --needed base-devel cmake python python-pip unzip curl git
+            pip install --quiet --break-system-packages pillow numpy opencv-python-headless mapbox-earcut
+            curl -sSL -o /tmp/makerom.zip https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.19.0/makerom-v0.19.0-ubuntu_x86_64.zip
+            unzip -o -q /tmp/makerom.zip -d /opt/makerom
+            chmod +x /opt/makerom/makerom
+            git clone --depth 1 https://github.com/carstene1ns/3ds-bannertool /tmp/bt
+            cmake -S /tmp/bt -B /tmp/bt/build -DCMAKE_BUILD_TYPE=Release > /dev/null
+            cmake --build /tmp/bt/build -j2
+            export PATH=/opt/makerom:/tmp/bt/build:$PATH
+            python3 tools/gen_assets.py
+            make
+          ' 2>&1 | tee build.log
+          sudo chown -R "$USER":"$USER" .
 
-      - name: install asset generator dependencies
-        run: python3 -m pip install --upgrade pip pillow numpy opencv-python-headless mapbox-earcut
-
-      - name: generate art, sound and mesh
-        run: python3 tools/gen_assets.py
-
-      - name: build 3dsx and cia
-        run: make
+      - name: keep the build log when it fails
+        if: failure()
+        run: |
+          git config user.name ci
+          git config user.email ci@users.noreply.github.com
+          git add -f build.log || true
+          git commit -m "ci: build log" || true
+          git push || true
 
       - name: attach builds to the release
+        if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
