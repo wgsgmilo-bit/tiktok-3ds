@@ -40,6 +40,16 @@ static uint16_t *lock_fb(gfxScreen_t screen, gfx3dSide_t side) {
     return fb;
 }
 
+static void present(const Canvas *top, const Canvas *bot) {
+    uint16_t *tfb = lock_fb(GFX_TOP, GFX_LEFT);
+    uint16_t *bfb = lock_fb(GFX_BOTTOM, GFX_LEFT);
+    if (tfb) blit_rotated(top->px, top->w, top->h, tfb);
+    if (bfb) blit_rotated(bot->px, bot->w, bot->h, bfb);
+    gfxFlushBuffers();
+    gfxSwapBuffers();
+    gspWaitForVBlank();
+}
+
 int main(int argc, char **argv) {
     (void)argc;
     (void)argv;
@@ -52,18 +62,32 @@ int main(int argc, char **argv) {
     gspWaitForVBlank();
     log_step("graphics ok");
 
-    sound_init();
-    log_step("sound ok");
-
     Canvas top = { top_px, 400, 240 };
     Canvas bot = { bot_px, 320, 240 };
 
     static App app;
+
+    // plain frame first: if the screen stays black, the fault is here
+    c_clear(&top, rgb565(10, 10, 12));
+    c_text_center(&top, 200, 96, "TikTok 3DS", C_WHITE, 2);
+    c_text_center(&top, 200, 120, "screen test", C_CYAN, 1);
+    c_clear(&bot, rgb565(10, 10, 12));
+    c_text_center(&bot, 160, 100, "starting up", C_GREY, 1);
+    present(&top, &bot);
+    log_step("test frame ok");
+
+    sound_init();
+    log_step("sound ok");
+
     app_init(&app, &top);
+    app_draw_top(&app, &top);
+    app_draw_bottom(&app, &bot);
+    present(&top, &bot);
+    log_step("app frame ok");
+
     sound_boot_chime();
 
     u64 last = osGetTime();
-    int logged_frame = 0;
     int last_index = -1;
     int last_screen = app.screen;
 
@@ -99,16 +123,7 @@ int main(int argc, char **argv) {
 
         app_draw_top(&app, &top);
         app_draw_bottom(&app, &bot);
-
-        uint16_t *tfb = lock_fb(GFX_TOP, GFX_LEFT);
-        uint16_t *bfb = lock_fb(GFX_BOTTOM, GFX_LEFT);
-        if (tfb && !logged_frame) { log_step("first frame ok"); logged_frame = 1; }
-        if (tfb) blit_rotated(top.px, top.w, top.h, tfb);
-        if (bfb) blit_rotated(bot.px, bot.w, bot.h, bfb);
-
-        gfxFlushBuffers();
-        gfxSwapBuffers();
-        gspWaitForVBlank();
+        present(&top, &bot);
     }
 
     app_free(&app);
