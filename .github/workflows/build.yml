@@ -43,14 +43,16 @@ jobs:
       - name: attach builds to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.0
-          name: TikTok 3DS 1.3
+          tag_name: v1.4.0
+          name: TikTok 3DS 1.4
           body: |
-            Version 1.3 adds search and explains missing sound.
+            Version 1.4 puts real post data in the feed.
 
-            - Press SELECT for a search box. Type a word from a caption or a name. The feed jumps to the first post that matches.
-            - If the sound chip does not start, the bottom screen says what to do: Rosalina (L + Down + Select), Miscellaneous options, Dump DSP firmware, then open the app again.
-            - Package version 1.3.
+            - The 18 posts come from the Hugging Face dataset datasocial/tiktok-5.6B-videos. Captions, likes, comments, shares and clip length are the real values from that file. The dataset has no author name, so the name says "archive".
+            - The picture is still drawn on the 3DS: the console has no video decoder, so it cannot show the real clip.
+            - Search on SELECT still works, now over the real captions.
+            - If the sound chip does not start, the bottom screen says what to do: Rosalina, Miscellaneous options, Dump DSP firmware.
+            - Package version 1.4.
 
             Install: FBI -> Remote Install -> Scan QR Code, or copy the 3DSX to /3ds/.
           fail_on_unmatched_files: true
