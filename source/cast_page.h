@@ -19,7 +19,7 @@ static const char cast_page[] =
     "<div><button id=go>Play</button><button id=next>Next clip</button>"
     "<button id=stop>Stop</button></div><div id=st>loading</div>"
     "<script>"
-    "var B='https://huggingface.co/datasets/Shofo/shofo-tiktok-general-small/resolve/main/';",
+    "var B='https://huggingface.co/datasets/Shofo/shofo-tiktok-general-small/resolve/main/';"
     "var L=["
     "'videos/00/7263995194335399200.mp4','videos/00/7268931097663245600.mp4',"
     "'videos/00/7270611044765044000.mp4','videos/00/7274228439907880200.mp4',"
