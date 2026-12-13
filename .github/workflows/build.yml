@@ -43,16 +43,16 @@ jobs:
       - name: attach builds to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.0
-          name: TikTok 3DS 1.4
+          tag_name: v1.5.0
+          name: TikTok 3DS 1.5
           body: |
-            Version 1.4 puts real post data in the feed.
+            Version 1.5 stops the clip from jumping to the next one by itself.
 
-            - The 18 posts come from the Hugging Face dataset datasocial/tiktok-5.6B-videos. Captions, likes, comments, shares and clip length are the real values from that file. The dataset has no author name, so the name says "archive".
-            - The picture is still drawn on the 3DS: the console has no video decoder, so it cannot show the real clip.
-            - Search on SELECT still works, now over the real captions.
-            - If the sound chip does not start, the bottom screen says what to do: Rosalina, Miscellaneous options, Dump DSP firmware.
-            - Package version 1.4.
+            - When a clip ends, the picture stays. A card says "end of clip". Press DOWN for the next one, or UP to go back.
+            - The 144p notice now shows at most once in 8 seconds, instead of every 3 seconds.
+            - Feed data is still the real rows from the dataset datasocial/tiktok-5.6B-videos: captions, likes, comments, shares, clip length.
+            - The picture is still drawn on the 3DS. The console has no video decoder, so no server or phone can send it a playable TikTok clip. Streaming cannot fix this.
+            - Package version 1.5.
 
             Install: FBI -> Remote Install -> Scan QR Code, or copy the 3DSX to /3ds/.
           fail_on_unmatched_files: true
