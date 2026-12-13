@@ -1,5 +1,6 @@
 #include "app.h"
 #include "feed.h"
+#include "live.h"
 #include "logo_img.h"
 #include "draw.h"
 #include <stdio.h>
@@ -55,6 +56,7 @@ static void draw_bottom_feed(App *a, Canvas *c) {
     // controls
     c_text(c, 8, 210, "UP/DOWN video   A comments   X quality", C_GREY, 1);
     c_text(c, 8, 222, "Y about   LEFT/RIGHT view only   B back", C_GREY, 1);
+    c_text(c, 8, 234, "L live pictures from your phone", C_CYAN, 1);
 }
 
 static void draw_bottom_comments(App *a, Canvas *c) {
@@ -113,7 +115,7 @@ void app_draw_bottom(App *a, Canvas *c) {
         c_clear(c, C_BLACK);
         c_bitmap(c, 8, 8, 32, logo_img48, 48);
         c_text(c, 48, 12, "TikTok 3DS", C_WHITE, 1);
-        c_text(c, 48, 24, "v1.5", C_GREY, 1);
+        c_text(c, 48, 24, "v1.6", C_GREY, 1);
         c_text(c, 8, 60, "starting the feed...", C_GREY, 1);
         int w = (int)((a->boot_t / 2.6f) * (float)(c->w - 16));
         if (w > c->w - 16) w = c->w - 16;
@@ -129,6 +131,7 @@ void app_draw_bottom(App *a, Canvas *c) {
     case SCREEN_COMMENTS: draw_bottom_comments(a, c); break;
     case SCREEN_QUALITY: draw_bottom_quality(a, c); break;
     case SCREEN_DETAILS: draw_bottom_details(a, c); break;
+    case SCREEN_LIVE: live_draw_status(c); break;
     default: draw_bottom_feed(a, c); break;
     }
 }
