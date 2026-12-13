@@ -23,6 +23,7 @@ OBJECTS   := $(patsubst source/%.c,$(BUILD)/%.o,$(SOURCES))
 
 ICON      := gfx/icon48.png
 BANNER    := $(BUILD)/banner.bnr
+
 RSF       := cia.rsf
 
 .PHONY: all 3dsx cia clean assets
@@ -62,7 +63,7 @@ $(TARGET).3dsx: $(TARGET).elf $(TARGET).smdh
 
 $(TARGET).cia: $(TARGET).elf $(TARGET).smdh $(BANNER) $(RSF)
 	makerom -f cia -o $@ -target t -exefslogo -elf $(TARGET).elf -icon $(TARGET).smdh \
-		-banner $(BANNER) -rsf $(RSF) -major 1 -minor 4 -micro 0
+		-banner $(BANNER) -rsf $(RSF) -major 1 -minor 5 -micro 0
 
 assets:
 	python3 tools/gen_assets.py
