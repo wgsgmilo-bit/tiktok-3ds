@@ -45,6 +45,9 @@ typedef struct {
     float toast_t;
     char toast[64];
     int stalled;
+    int loading;          // 1 while the current video is being prepared
+    float load_t;
+    int loaded_index;     // post that is fully loaded, -1 if none
     int switches;
     int likes_tapped;
     int shown_warning;
