@@ -42,4 +42,16 @@ for line in lines:
 open(path, 'w').write('\n'.join(out))
 PY
 
+# libctru's ndsp needs its own service in the exheader, the template lacks it.
+# The quotes matter: an unquoted "ndsp:" reads as an empty YAML key and makerom rejects it.
+python3 - "$OUT" <<'PY'
+import sys
+path = sys.argv[1]
+text = open(path).read()
+if 'ndsp:' not in text:
+    text = text.replace('   - APT:U\n', '   - APT:U\n   - "ndsp:"\n', 1)
+    open(path, 'w').write(text)
+    print('added ndsp: to the service list')
+PY
+
 echo "wrote $OUT"
