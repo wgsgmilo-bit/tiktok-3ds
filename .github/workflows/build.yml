@@ -14,17 +14,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # devkitPro's apt repo blocks datacenter IPs, so use the official image
-      # and add the packaging tools that the image does not ship.
+      # devkitPro's apt repo blocks datacenter IPs, so use the official image.
+      # It is Debian with devkitARM, libctru, gcc, cmake and python3 inside.
       - name: build inside the devkitARM image
         run: |
           set -o pipefail
-          docker run --rm -v "$PWD:/work" -w /work devkitpro/devkitarm:latest bash -ec '
-            pacman-key --init > /dev/null 2>&1 || true
-            pacman-key --populate archlinux > /dev/null 2>&1 || true
-            pacman -Sy --noconfirm --needed archlinux-keyring > /dev/null 2>&1 || true
-            pacman -Su --noconfirm || true
-            pacman -S --noconfirm --needed base-devel cmake python python-pip unzip curl git
+          docker run --rm -v "$PWD:/work" -w /work \
+            -e DEVKITPRO=/opt/devkitpro \
+            -e DEVKITARM=/opt/devkitpro/devkitARM \
+            devkitpro/devkitarm:latest bash -ec '
+            apt-get update -qq
+            apt-get install -y -qq make python3-pip > /dev/null
             pip install --quiet --break-system-packages pillow numpy opencv-python-headless mapbox-earcut
             curl -sSL -o /tmp/makerom.zip https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.19.0/makerom-v0.19.0-ubuntu_x86_64.zip
             unzip -o -q /tmp/makerom.zip -d /opt/makerom
@@ -32,7 +32,7 @@ jobs:
             git clone --depth 1 https://github.com/carstene1ns/3ds-bannertool /tmp/bt
             cmake -S /tmp/bt -B /tmp/bt/build -DCMAKE_BUILD_TYPE=Release
             cmake --build /tmp/bt/build -j2
-            export PATH=/opt/makerom:/tmp/bt/build:$PATH
+            export PATH=/opt/devkitpro/devkitARM/bin:/opt/devkitpro/tools/bin:/opt/makerom:/tmp/bt/build:$PATH
             python3 tools/gen_assets.py
             make
             ls -la TikTok3DS.cia TikTok3DS.3dsx
