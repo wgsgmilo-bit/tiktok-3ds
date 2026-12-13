@@ -10,6 +10,19 @@
 static uint16_t top_px[400 * 240];
 static uint16_t bot_px[320 * 240];
 
+// The 3DS screens are portrait panels turned 90 degrees. The framebuffer is
+// 240 pixels wide and 400 (top) or 320 (bottom) tall, so each screen column
+// goes into one buffer row, bottom pixel first. Same mapping as libctru's
+// console: buffer[x * 240 + (239 - y)].
+static void blit_rotated(const uint16_t *src, int w, int h, uint16_t *fb) {
+    for (int x = 0; x < w; x++) {
+        const uint16_t *col = src + x;
+        uint16_t *dst = fb + x * 240;
+        for (int y = 0; y < h; y++)
+            dst[239 - y] = col[y * w];
+    }
+}
+
 static uint16_t *lock_fb(gfxScreen_t screen, gfx3dSide_t side) {
     uint16_t *fb = NULL;
     for (int attempt = 0; attempt < 3 && !fb; attempt++) {
@@ -23,9 +36,7 @@ int main(int argc, char **argv) {
     (void)argc;
     (void)argv;
 
-    gfxInitDefault();
-    gfxSetScreenFormat(GFX_TOP, GSP_RGB565_OES);
-    gfxSetScreenFormat(GFX_BOTTOM, GSP_RGB565_OES);
+    gfxInit(GSP_RGB565_OES, GSP_RGB565_OES, true);
 
     sound_init();
 
@@ -75,8 +86,8 @@ int main(int argc, char **argv) {
 
         uint16_t *tfb = lock_fb(GFX_TOP, GFX_LEFT);
         uint16_t *bfb = lock_fb(GFX_BOTTOM, GFX_LEFT);
-        if (tfb) memcpy(tfb, top.px, sizeof(top_px));
-        if (bfb) memcpy(bfb, bot.px, sizeof(bot_px));
+        if (tfb) blit_rotated(top.px, top.w, top.h, tfb);
+        if (bfb) blit_rotated(bot.px, bot.w, bot.h, bfb);
 
         gfxFlushBuffers();
         gfxSwapBuffers();
