@@ -43,14 +43,14 @@ jobs:
       - name: attach builds to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: TikTok 3DS 1.2
+          tag_name: v1.3.0
+          name: TikTok 3DS 1.3
           body: |
-            Version 1.2 fixes the stop after the test frame.
+            Version 1.3 adds search and explains missing sound.
 
-            - Sound now starts in its own thread. A slow or silent sound chip can no longer stop the picture.
-            - The screen shows each start step, so a stop point is easy to see: screen test 3, step 1, step 2.
-            - Package version 1.2.
+            - Press SELECT for a search box. Type a word from a caption or a name. The feed jumps to the first post that matches.
+            - If the sound chip does not start, the bottom screen says what to do: Rosalina (L + Down + Select), Miscellaneous options, Dump DSP firmware, then open the app again.
+            - Package version 1.3.
 
             Install: FBI -> Remote Install -> Scan QR Code, or copy the 3DSX to /3ds/.
           fail_on_unmatched_files: true
