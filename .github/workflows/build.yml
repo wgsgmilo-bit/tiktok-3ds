@@ -23,17 +23,24 @@ jobs:
             -e DEVKITPRO=/opt/devkitpro \
             -e DEVKITARM=/opt/devkitpro/devkitARM \
             devkitpro/devkitarm:latest bash -ec '
+            echo "--- env ---"; uname -a; python3 --version; cmake --version | head -1
+            echo "--- apt ---"
             apt-get update -qq
-            apt-get install -y -qq make python3-pip > /dev/null
-            pip install --quiet --break-system-packages pillow numpy opencv-python-headless mapbox-earcut
+            apt-get install -y -qq make python3-pip
+            echo "--- pip ---"
+            pip install --break-system-packages pillow numpy opencv-python-headless mapbox-earcut
+            echo "--- makerom ---"
             curl -sSL -o /tmp/makerom.zip https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.19.0/makerom-v0.19.0-ubuntu_x86_64.zip
             unzip -o -q /tmp/makerom.zip -d /opt/makerom
             chmod +x /opt/makerom/makerom
+            echo "--- bannertool ---"
             git clone --depth 1 https://github.com/carstene1ns/3ds-bannertool /tmp/bt
-            cmake -S /tmp/bt -B /tmp/bt/build -DCMAKE_BUILD_TYPE=Release
+            cmake -S /tmp/bt -B /tmp/bt/build -DCMAKE_BUILD_TYPE=Release > /dev/null
             cmake --build /tmp/bt/build -j2
+            echo "--- assets ---"
             export PATH=/opt/devkitpro/devkitARM/bin:/opt/devkitpro/tools/bin:/opt/makerom:/tmp/bt/build:$PATH
             python3 tools/gen_assets.py
+            echo "--- make ---"
             make
             ls -la TikTok3DS.cia TikTok3DS.3dsx
           ' 2>&1 | tee build.log
@@ -46,7 +53,7 @@ jobs:
           git config user.email ci@users.noreply.github.com
           git add -f build.log || true
           git commit -m "ci: build log" || true
-          git push || true
+          git push origin HEAD:main || true
 
       - name: attach builds to the release
         if: success()
