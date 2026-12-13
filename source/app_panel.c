@@ -113,7 +113,7 @@ void app_draw_bottom(App *a, Canvas *c) {
         c_clear(c, C_BLACK);
         c_bitmap(c, 8, 8, 32, logo_img48, 48);
         c_text(c, 48, 12, "TikTok 3DS", C_WHITE, 1);
-        c_text(c, 48, 24, "v1.4", C_GREY, 1);
+        c_text(c, 48, 24, "v1.5", C_GREY, 1);
         c_text(c, 8, 60, "starting the feed...", C_GREY, 1);
         int w = (int)((a->boot_t / 2.6f) * (float)(c->w - 16));
         if (w > c->w - 16) w = c->w - 16;
