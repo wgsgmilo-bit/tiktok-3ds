@@ -7,6 +7,7 @@
 #include "sound.h"
 #include "draw.h"
 #include "search.h"
+#include "live.h"
 
 static uint16_t top_px[400 * 240];
 static uint16_t bot_px[320 * 240];
@@ -117,6 +118,10 @@ int main(int argc, char **argv) {
     present(&top, &bot);
     log_step("app frame ok");
 
+    // phone host starts in the back, before anyone presses a key
+    live_autostart();
+    log_step("phone host ask");
+
     threadCreate(sound_thread, NULL, 32 * 1024, 0x30, -2, true);
     log_step("sound thread started");
 
@@ -138,7 +143,8 @@ int main(int argc, char **argv) {
 
         static u64 start_ms = 0;
         if (!start_ms) start_ms = osGetTime();
-        int show_hint = !sound_up && (osGetTime() - start_ms) > 4000;
+        u64 up_ms = osGetTime() - start_ms;
+        int show_hint = !sound_up && up_ms > 4000 && up_ms < 12000;
 
         Input in = { 0 };
         if (down & KEY_DUP) in.pressed |= BTN_UP;

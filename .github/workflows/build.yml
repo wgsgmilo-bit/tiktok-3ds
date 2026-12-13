@@ -41,25 +41,28 @@ jobs:
       - name: attach builds to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.7.0
-          name: TikTok 3DS 1.7
+          tag_name: v1.8.0
+          name: TikTok 3DS 1.8
           body: |
-            Version 1.7 takes real TikTok clips from Hugging Face. There is no file to pick.
+            Version 1.8 starts the phone host by itself. You do not press a key to start it.
 
-            How it works:
-            1. In the feed, press L. The bottom screen shows an address like http://192.168.1.42:8080/
-            2. Open that address in your phone browser, or type it in the Android app.
-            3. Press Play. The phone gets real clips from the Hugging Face dataset Shofo/shofo-tiktok-general-small, and sends pictures to the 3DS.
+            What is new:
+            1. The app starts the phone host at boot, in the back.
+            2. The host address shows on the top screen of the feed, in a small box.
+            3. The bottom screen shows the address too.
+            4. If Wi-Fi is off, the app says so.
+            5. The phone host stays on when you press B. Press L to open the big screen again.
 
-            The phone does the video work. The 3DS has no video decoder, so the clip is not smooth: the phone sends about 8 pictures a second, and the 3DS shows what it can. A fast phone does not make the 3DS faster.
+            How to send real clips:
+            1. Open the address in your phone browser, or type it in the Android app.
+            2. Press Play. The phone downloads real clips from the Hugging Face dataset Shofo/shofo-tiktok-general-small and sends pictures to the 3DS.
+            3. The 3DS shows the pictures. Keep the page open.
 
-            Keep the page open. Press B to go back to the feed.
+            The 3DS has no video decoder. The phone sends about 8 pictures a second, so the clip is not smooth. A very fast phone does not make the 3DS faster.
 
-            The Android app has its own copy of the clip links, so it works without the page. The 22 links are real files in that dataset.
+            The feed uses real rows from datasocial/tiktok-5.6B-videos. That dataset has captions and numbers only.
 
-            The feed still uses real rows from the dataset datasocial/tiktok-5.6B-videos (captions and numbers only: that dataset has no video files).
-
-            Package version 1.7.
+            Package version 1.8.
           fail_on_unmatched_files: true
           files: |
             TikTok3DS.cia
