@@ -13,12 +13,12 @@ endif
 TARGET    := TikTok3DS
 BUILD     := build
 CFLAGS    := -g -Wall -O2 -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
-CFLAGS    += -Isource -I$(DEVKITPRO)/libctru/include
+CFLAGS    += -Isource -I$(DEVKITPRO)/libctru/include -I$(DEVKITPRO)/portlibs/3ds/include
 LDFLAGS   := -g -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -specs=3dsx.specs
-LDFLAGS   += -L$(DEVKITPRO)/libctru/lib
-LIBS      := -lctru -lm
+LDFLAGS   += -L$(DEVKITPRO)/libctru/lib -L$(DEVKITPRO)/portlibs/3ds/lib
+LIBS      := -lctru -lm -lturbojpeg
 
-SOURCES   := source/main.c source/app.c source/draw.c source/logo3d.c source/sound.c source/search.c source/feed.c source/app_view.c source/app_menu.c source/app_panel.c
+SOURCES   := source/main.c source/app.c source/draw.c source/logo3d.c source/sound.c source/search.c source/feed.c source/app_view.c source/app_menu.c source/app_panel.c source/live.c
 OBJECTS   := $(patsubst source/%.c,$(BUILD)/%.o,$(SOURCES))
 
 ICON      := gfx/icon48.png
@@ -63,7 +63,7 @@ $(TARGET).3dsx: $(TARGET).elf $(TARGET).smdh
 
 $(TARGET).cia: $(TARGET).elf $(TARGET).smdh $(BANNER) $(RSF)
 	makerom -f cia -o $@ -target t -exefslogo -elf $(TARGET).elf -icon $(TARGET).smdh \
-		-banner $(BANNER) -rsf $(RSF) -major 1 -minor 5 -micro 0
+		-banner $(BANNER) -rsf $(RSF) -major 1 -minor 6 -micro 0
 
 assets:
 	python3 tools/gen_assets.py
