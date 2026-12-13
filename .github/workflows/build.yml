@@ -43,19 +43,20 @@ jobs:
       - name: attach builds to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.0
-          name: TikTok 3DS 1.5
+          tag_name: v1.6.0
+          name: TikTok 3DS 1.6
           body: |
-            Version 1.5 stops the clip from jumping to the next one by itself.
+            Version 1.6 shows real video pictures in the app, sent by your phone.
 
-            - When a clip ends, the picture stays. A card says "end of clip". Press DOWN for the next one, or UP to go back.
-            - The 144p notice now shows at most once in 8 seconds, instead of every 3 seconds.
-            - Feed data is still the real rows from the dataset datasocial/tiktok-5.6B-videos: captions, likes, comments, shares, clip length.
-            - The picture is still drawn on the 3DS. The console has no video decoder, so no server or phone can send it a playable TikTok clip. Streaming cannot fix this.
-            - Package version 1.5.
+            How it works:
+            1. In the feed, press L. The bottom screen shows an address like http://192.168.1.42:8080/
+            2. Open that address in your phone browser. The 3DS sends the page itself, so no app is needed on the phone.
+            3. In the page, pick a video from your phone, then press Play on the 3DS.
 
-            Install: FBI -> Remote Install -> Scan QR Code, or copy the 3DSX to /3ds/.
-          fail_on_unmatched_files: true
-          files: |
-            TikTok3DS.cia
-            TikTok3DS.3dsx
+            The phone browser turns the video into small pictures and sends them over Wi-Fi. The 3DS shows the pictures. The clip is not smooth: the 3DS has no video decoder, so the phone must do the work, and the picture rate is low. Cut your clip to about 15 seconds.
+
+            Keep the phone page open. Do not close it while the 3DS shows the pictures. Press B to go back to the feed.
+
+            The feed still uses real rows from the dataset datasocial/tiktok-5.6B-videos, and it no longer jumps to the next clip by itself: a card says end of clip, press DOWN.
+
+            Package version 1.6.
