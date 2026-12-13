@@ -104,6 +104,23 @@ static void draw_top_chrome(App *a, Canvas *c, const Post *p, int q) {
     c_bitmap(c, 4, 2, 18, logo_img24, 24);
     c_text(c, 26, 6, "TikTok 3DS", C_WHITE, 1);
 
+    // phone host address, always on screen: no key hunt, no guessing
+    const char *u = live_url();
+    char host[48];
+    uint16_t hcol = C_CYAN;
+    if (live_is_running() && u && strlen(u) > 7) {
+        snprintf(host, sizeof(host), "phone host  %s", u + 7);
+    } else if (live_is_starting()) {
+        snprintf(host, sizeof(host), "phone host  starting...");
+    } else {
+        snprintf(host, sizeof(host), "phone host  off - press L");
+        hcol = C_GREY;
+    }
+    int hw = c_text_w(host, 1) + 12;
+    c_round_rect(c, 6, 26, hw, 14, 4, rgb565(10, 34, 40));
+    c_outline(c, 6, 26, hw, 14, 4, hcol);
+    c_text(c, 12, 30, host, hcol, 1);
+
     char qbuf[24];
     snprintf(qbuf, sizeof(qbuf), "%s", app_quality_name(q));
     int w = c_text_w(qbuf, 1) + 12;
