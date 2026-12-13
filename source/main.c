@@ -23,6 +23,14 @@ static void blit_rotated(const uint16_t *src, int w, int h, uint16_t *fb) {
     }
 }
 
+// small note on the SD card, so a crash still leaves a trace of the last step
+static void log_step(const char *s) {
+    FILE *f = fopen("sdmc:/3ds/TikTok3DS-log.txt", "a");
+    if (!f) return;
+    fprintf(f, "%s\n", s);
+    fclose(f);
+}
+
 static uint16_t *lock_fb(gfxScreen_t screen, gfx3dSide_t side) {
     uint16_t *fb = NULL;
     for (int attempt = 0; attempt < 3 && !fb; attempt++) {
@@ -36,9 +44,16 @@ int main(int argc, char **argv) {
     (void)argc;
     (void)argv;
 
-    gfxInit(GSP_RGB565_OES, GSP_RGB565_OES, true);
+    log_step("start");
+    gfxInitDefault();
+    gfxSetScreenFormat(GFX_TOP, GSP_RGB565_OES);
+    gfxSetScreenFormat(GFX_BOTTOM, GSP_RGB565_OES);
+    gfxSwapBuffersGpu();
+    gspWaitForVBlank();
+    log_step("graphics ok");
 
     sound_init();
+    log_step("sound ok");
 
     Canvas top = { top_px, 400, 240 };
     Canvas bot = { bot_px, 320, 240 };
@@ -48,6 +63,7 @@ int main(int argc, char **argv) {
     sound_boot_chime();
 
     u64 last = osGetTime();
+    int logged_frame = 0;
     int last_index = -1;
     int last_screen = app.screen;
 
@@ -86,6 +102,7 @@ int main(int argc, char **argv) {
 
         uint16_t *tfb = lock_fb(GFX_TOP, GFX_LEFT);
         uint16_t *bfb = lock_fb(GFX_BOTTOM, GFX_LEFT);
+        if (tfb && !logged_frame) { log_step("first frame ok"); logged_frame = 1; }
         if (tfb) blit_rotated(top.px, top.w, top.h, tfb);
         if (bfb) blit_rotated(bot.px, bot.w, bot.h, bfb);
 
