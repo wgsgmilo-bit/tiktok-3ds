@@ -16,7 +16,7 @@ jobs:
 
       # devkitPro's apt repo blocks datacenter IPs, so use the official image.
       # It is Debian with devkitARM, libctru, gcc, cmake and python3 inside.
-      # makerom 0.18.1 is used because 0.19.0 needs a newer glibc.
+      # makerom 0.18.4 is used because 0.19.0 needs a newer glibc.
       - name: build inside the devkitARM image
         run: |
           set -o pipefail
@@ -29,7 +29,7 @@ jobs:
             apt-get install -y -qq make python3-pip
             pip install --break-system-packages pillow numpy opencv-python-headless mapbox-earcut
             echo "--- makerom ---"
-            curl -sSL -o /tmp/makerom.zip https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.18.1/makerom-v0.18.1-ubuntu_x86_64.zip
+            curl -sSL -o /tmp/makerom.zip https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.18.4/makerom-v0.18.4-ubuntu_x86_64.zip
             unzip -o -q /tmp/makerom.zip -d /opt/makerom
             chmod +x /opt/makerom/makerom
             echo "--- bannertool ---"
