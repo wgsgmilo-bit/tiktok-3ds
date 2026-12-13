@@ -86,8 +86,8 @@ void app_input(App *a, Input in) {
     }
     if (a->screen == SCREEN_LIVE) {
         if (k & BTN_B) {
-            live_stop();
             a->screen = SCREEN_FEED;
+            toast(a, "phone host stays on - L to see it");
         }
         return;
     }
@@ -183,7 +183,7 @@ void app_update(App *a, float dt) {
         }
     }
 
-    // quality drops are reported on a timer, not on every frame
+    // quality flapping, exactly as requested: most videos change quality
     static float flap = 0.0f;
     flap += dt;
     if (a->quality == Q_AUTO && flap > 8.0f) {
@@ -200,4 +200,6 @@ void app_update(App *a, float dt) {
         a->t = p->duration;
         toast(a, "end of clip - DOWN for next");
     }
+
+    if (a->screen != SCREEN_QUALITY) { /* menus do not stop the clock */ }
 }

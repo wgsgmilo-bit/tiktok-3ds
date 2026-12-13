@@ -4,6 +4,7 @@
 #include "logo_img.h"
 #include "draw.h"
 #include <stdio.h>
+#include <string.h>
 
 // ------------------------------------------------------------- bottom screen
 static void stat_box(Canvas *c, int x, int y, int w, int kind, long n, int highlight) {
@@ -54,9 +55,17 @@ static void draw_bottom_feed(App *a, Canvas *c) {
     c_text(c, 16, 190, "Quality changes. Playback is slow.", C_PINK, 1);
 
     // controls
-    c_text(c, 8, 210, "UP/DOWN video   A comments   X quality", C_GREY, 1);
-    c_text(c, 8, 222, "Y about   LEFT/RIGHT view only   B back", C_GREY, 1);
-    c_text(c, 8, 234, "L real clips from Hugging Face", C_CYAN, 1);
+    c_text(c, 8, 210, "UP/DOWN video  A comments  X quality", C_GREY, 1);
+    c_text(c, 8, 222, "Y about  B back  L big phone screen", C_GREY, 1);
+    char host[44];
+    if (live_is_running() && live_url()[0] && strlen(live_url()) > 7) {
+        snprintf(host, sizeof(host), "phone host %s", live_url() + 7);
+        c_text_clip(c, 8, 234, c->w - 16, host, C_CYAN, 1);
+    } else if (live_is_starting()) {
+        c_text(c, 8, 234, "phone host starting...", C_CYAN, 1);
+    } else {
+        c_text(c, 8, 234, "phone host off - press L", C_GREY, 1);
+    }
 }
 
 static void draw_bottom_comments(App *a, Canvas *c) {
@@ -99,10 +108,10 @@ static void draw_bottom_details(App *a, Canvas *c) {
     c_text(c, 8, 46, "made by wsgmilo-bit", C_CYAN, 1);
     c_text(c, 8, 58, "github.com/wsgmilo-bit", C_GREY, 1);
     c_text(c, 8, 80, "Built with devkitARM + libctru.", C_GREY, 1);
-    c_text(c, 8, 94, "No video decoder: clips are", C_GREY, 1);
-    c_text(c, 8, 108, "animated stand-ins, so the", C_GREY, 1);
-    c_text(c, 8, 122, "3ds never has to drop frames", C_GREY, 1);
-    c_text(c, 8, 136, "it cannot decode anyway.", C_GREY, 1);
+    c_text(c, 8, 94, "The 3DS has no video decoder.", C_GREY, 1);
+    c_text(c, 8, 108, "Your phone sends the pictures", C_GREY, 1);
+    c_text(c, 8, 122, "over Wi-Fi to this app.", C_GREY, 1);
+    c_text(c, 8, 136, "Press L to see the address.", C_CYAN, 1);
     c_text(c, 8, 158, "CIA installs with FBI QR scan.", C_WHITE, 1);
     c_text(c, 8, 172, "3DSX runs from the Homebrew", C_WHITE, 1);
     c_text(c, 8, 186, "Launcher.", C_WHITE, 1);
@@ -115,7 +124,7 @@ void app_draw_bottom(App *a, Canvas *c) {
         c_clear(c, C_BLACK);
         c_bitmap(c, 8, 8, 32, logo_img48, 48);
         c_text(c, 48, 12, "TikTok 3DS", C_WHITE, 1);
-        c_text(c, 48, 24, "v1.7", C_GREY, 1);
+        c_text(c, 48, 24, "v1.8", C_GREY, 1);
         c_text(c, 8, 60, "starting the feed...", C_GREY, 1);
         int w = (int)((a->boot_t / 2.6f) * (float)(c->w - 16));
         if (w > c->w - 16) w = c->w - 16;
