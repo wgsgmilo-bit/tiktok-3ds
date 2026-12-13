@@ -31,7 +31,7 @@ static const char cast_page[] =
     "'videos/10/6747070895392591110.mp4','videos/10/6747772395618127110.mp4',"
     "'videos/10/6751060191632002310.mp4','videos/10/6752302938900712710.mp4',"
     "'videos/20/7260882924558355720.mp4','videos/20/7268793864272530720.mp4',"
-    "'videos/20/7270138392397253920.mp4','videos/20/7273832347118636320.mp4'];",
+    "'videos/20/7270138392397253920.mp4','videos/20/7273832347118636320.mp4'];"
     "var v=document.getElementById('v'),st=document.getElementById('st');"
     "var cv=document.createElement('canvas'),cx=cv.getContext('2d'),on=1,busy=0,n=0,g=0;"
     "cv.width=400;cv.height=240;"
