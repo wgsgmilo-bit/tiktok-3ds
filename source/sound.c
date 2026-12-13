@@ -114,12 +114,12 @@ static void play(int ch, int nsamples, int volume) {
     ndspChnWaveBufAdd(ch, &wav[ch]);
 }
 
-void sound_init(void) {
-    // only ask for the audio service if this app is allowed to use it
+int sound_init(void) {
+    // the service is only there if the app is allowed to use it
     Handle probe;
-    if (R_FAILED(srvGetServiceHandle(&probe, "ndsp:"))) return;
+    if (R_FAILED(srvGetServiceHandle(&probe, "ndsp:"))) return 0;
     svcCloseHandle(probe);
-    if (R_FAILED(ndspInit())) return;
+    if (R_FAILED(ndspInit())) return 0;
     ndspSetOutputMode(NDSP_OUTPUT_STEREO);
     static const float mix[12] = { 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     for (int ch = 0; ch < CH_COUNT; ch++) {
@@ -135,6 +135,11 @@ void sound_init(void) {
     make_warn();
     for (int ch = 0; ch < CH_COUNT; ch++) prep(ch);
     ready = 1;
+    return 1;
+}
+
+int sound_ready(void) {
+    return ready;
 }
 
 void sound_exit(void) {
