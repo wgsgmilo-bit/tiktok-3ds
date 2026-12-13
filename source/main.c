@@ -149,6 +149,7 @@ int main(int argc, char **argv) {
         if (down & KEY_B) in.pressed |= BTN_B;
         if (down & KEY_X) in.pressed |= BTN_X;
         if (down & KEY_Y) in.pressed |= BTN_Y;
+        if (down & KEY_L) in.pressed |= BTN_L;
 
         u64 now = osGetTime();
         float dt = (float)(now - last) / 1000.0f;
