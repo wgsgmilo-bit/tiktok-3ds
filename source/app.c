@@ -1,5 +1,6 @@
 #include "app.h"
 #include "feed.h"
+#include "live.h"
 #include <math.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -75,7 +76,19 @@ void app_input(App *a, Input in) {
             a->likes_tapped++;
             toast(a, "view only - no likes or shares");
         }
+        if (k & BTN_L) {
+            live_start();
+            a->screen = SCREEN_LIVE;
+            return;
+        }
         if (k & BTN_B) { }
+        return;
+    }
+    if (a->screen == SCREEN_LIVE) {
+        if (k & BTN_B) {
+            live_stop();
+            a->screen = SCREEN_FEED;
+        }
         return;
     }
     if (a->screen == SCREEN_COMMENTS) {
@@ -111,6 +124,11 @@ void app_update(App *a, float dt) {
             a->screen = SCREEN_FEED;
             a->stalled = 1;
         }
+        return;
+    }
+
+    if (a->screen == SCREEN_LIVE) {
+        live_update(dt);
         return;
     }
 
