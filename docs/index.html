@@ -41,18 +41,18 @@
 <body>
 <div class="wrap">
   <h1>TikTok 3DS</h1>
-  <p class="sub">Version 1.7 &middot; Nintendo 3DS homebrew &middot; by wsgmilo-bit</p>
+  <p class="sub">Version 1.8 &middot; Nintendo 3DS homebrew &middot; by wsgmilo-bit</p>
 
-  <div class="qrbox"><img alt="QR code for the CIA download" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACQElEQVR42u2bS64bQQwDWUHuf2Vmoc+Ml0Fk4AWgVz0ercoCm2K3sf7i80upTnWqU53qn1H9W5KotYVkJGOMJfx+G4JHvOWmboGFLCM1+H0bgle8i/UgN0bV3H6/DcHjahqvZ8GISQje9vd+SkeELGHkEPwGby9s06qNPLQdgre8GT1BTIfXusiH4Clvr5iUB3xbEr0lJQRPqkESUE6kdklLdu+XEIK31Qjb7QDdzoTt7tGUELyptmVo0N6tswYgYVrVQ/Bfq3di9zrvnW760chtzUPwrL8RSOUD3Q89bcpknj/Wb4/x42VJWk1m/gnBIz3pcXIzlHpqzjxqHoJXeqL23UMdPBpebjx51XE1xlRvd15VIm719yF46E+84eAOlh2k9JYZ/T7Nq8QIN5Jlteuu/t6fIwSPeDP2uzxJRSlPJDu9H4JH/sQD9nPuqYb3esQQvOEtvKsOS16gH0segifVlQhC+5HFXRFKK0sIHva3KvnuY50edJqy2xWG4Fl/C8OKdg/xrnZ/H2KG4JH/fs85LeGP/05+cj/P2+ARb5XzLtywe2gIXlZbzCbpEW/PcU/yk9Pqybk98ZURrtwbNrAKwSt/MkP9Y7knOnmmoBA8mudfFx/GF84lwrdVDMGr/GSvm8yYwzNuyjtjhuBVNTzpYK2sj3sp2S8v+3stymu24SM6SX9/o5q9hWJZdaS2t6xC8NAPujZL+qjBFWDVRYlV+BA80hOemacm+Tly0PynJAS/4L/DJNWpTnWq/5vqP2oaKf/MY0EBAAAAAElFTkSuQmCC"></div>
+  <div class="qrbox"><img alt="QR code for the CIA download" src="qr-cia.png"></div>
   <p class="scantext">Scan this with <b>FBI</b> &rarr; Remote Install &rarr; Scan QR Code</p>
 
   <a class="btn primary" href="https://github.com/wgsgmilo-bit/tiktok-3ds/releases/latest/download/TikTok3DS.cia">
     Download the CIA
-    <small>500 KB &middot; main file &middot; install with FBI</small>
+    <small>501 KB &middot; main file &middot; install with FBI</small>
   </a>
   <a class="btn secondary" href="https://github.com/wgsgmilo-bit/tiktok-3ds/releases/latest/download/TikTok3DS.3dsx">
     Download the 3DSX
-    <small>518 KB &middot; for the Homebrew Launcher</small>
+    <small>519 KB &middot; for the Homebrew Launcher</small>
   </a>
   <a class="btn secondary" href="https://tiktok-3ds-oua4o2-preview.freebuff.site/TikTok3DS-cast.apk">
     Download the APK (Android)
@@ -85,25 +85,30 @@
 
   <h2>Real clips from your phone</h2>
   <ol>
-    <li>In the feed, press <b>L</b>. The bottom screen shows an address like
-      <code>http://192.168.1.42:8080/</code>.</li>
-    <li>Open the address in the phone browser, or type it in the app.</li>
+    <li>Open the app. The phone host starts by itself. No key to press.</li>
+    <li>The address shows on the top screen of the feed, in a small box, like
+      <code>192.168.1.42:8080</code>. The bottom screen shows it too.</li>
+    <li>Open that address in the phone browser, or type it in the app.</li>
     <li>Press Play. The phone gets real clips from the Hugging Face dataset
       <code>Shofo/shofo-tiktok-general-small</code> by itself.</li>
   </ol>
+
+  <p class="scantext" style="margin-top:0">Press <b>L</b> for a big screen with the address.
+    Press B to go back. The host stays on.</p>
 
   <div class="warn">
     The 3DS has no video decoder. The phone does the hard work and sends about 8
     pictures a second, so the picture on the console is slow. A very fast phone
     does not help: the 3DS and the Wi-Fi set the speed. Press Next clip for another
-    clip, and B on the 3DS to go back to the feed.
+    clip. Press B on the 3DS to go back to the feed; the host stays on.
   </div>
 
   <div class="warn">
     The feed uses real rows from datasocial/tiktok-5.6B-videos: captions, likes,
     comments and shares are real numbers. That dataset has no video files, only
     text and numbers. That is why the feed draws its clips, and why the real
-    pictures come from the other dataset. Press SELECT for a search box. If the
+    pictures come from the other dataset. If Wi-Fi is off, the top screen says
+    so; press L to try again. Press SELECT for a search box. If the
     sound chip does not start, the bottom screen says what to do: Rosalina
     (L + Down + Select), Miscellaneous options, Dump DSP firmware.
   </div>
