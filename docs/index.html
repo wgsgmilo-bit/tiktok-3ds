@@ -29,45 +29,57 @@
   .warn { margin-top: 22px; padding: 12px 14px; border-radius: 10px; background: #1b1205;
           border: 1px solid #4a3410; color: #ffcf7a; font-size: 14px; }
   footer { margin-top: 26px; font-size: 12px; color: #6f6f6f; text-align: center; }
+  code { background: #1a1a1a; padding: 2px 6px; border-radius: 5px; font-size: 13px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>TikTok 3DS</h1>
-  <p class="sub">Version 1.4 &middot; Nintendo 3DS homebrew &middot; by wsgmilo-bit</p>
+  <p class="sub">Version 1.6 &middot; Nintendo 3DS homebrew &middot; by wsgmilo-bit</p>
 
   <div class="qrbox"><img alt="QR code for the CIA download" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACQElEQVR42u2bS64bQQwDWUHuf2Vmoc+Ml0Fk4AWgVz0ercoCm2K3sf7i80upTnWqU53qn1H9W5KotYVkJGOMJfx+G4JHvOWmboGFLCM1+H0bgle8i/UgN0bV3H6/DcHjahqvZ8GISQje9vd+SkeELGHkEPwGby9s06qNPLQdgre8GT1BTIfXusiH4Clvr5iUB3xbEr0lJQRPqkESUE6kdklLdu+XEIK31Qjb7QDdzoTt7tGUELyptmVo0N6tswYgYVrVQ/Bfq3di9zrvnW760chtzUPwrL8RSOUD3Q89bcpknj/Wb4/x42VJWk1m/gnBIz3pcXIzlHpqzjxqHoJXeqL23UMdPBpebjx51XE1xlRvd15VIm719yF46E+84eAOlh2k9JYZ/T7Nq8QIN5Jlteuu/t6fIwSPeDP2uzxJRSlPJDu9H4JH/sQD9nPuqYb3esQQvOEtvKsOS16gH0segifVlQhC+5HFXRFKK0sIHva3KvnuY50edJqy2xWG4Fl/C8OKdg/xrnZ/H2KG4JH/fs85LeGP/05+cj/P2+ARb5XzLtywe2gIXlZbzCbpEW/PcU/yk9Pqybk98ZURrtwbNrAKwSt/MkP9Y7knOnmmoBA8mudfFx/GF84lwrdVDMGr/GSvm8yYwzNuyjtjhuBVNTzpYK2sj3sp2S8v+3stymu24SM6SX9/o5q9hWJZdaS2t6xC8NAPujZL+qjBFWDVRYlV+BA80hOemacm+Tly0PynJAS/4L/DJNWpTnWq/5vqP2oaKf/MY0EBAAAAAElFTkSuQmCC"></div>
   <p class="scantext">Scan this with <b>FBI</b> &rarr; Remote Install &rarr; Scan QR Code</p>
 
   <a class="btn primary" href="https://github.com/wgsgmilo-bit/tiktok-3ds/releases/latest/download/TikTok3DS.cia">
     Download the CIA
-    <small>296 KB &middot; main file &middot; install with FBI</small>
+    <small>499 KB &middot; main file &middot; install with FBI</small>
   </a>
   <a class="btn secondary" href="https://github.com/wgsgmilo-bit/tiktok-3ds/releases/latest/download/TikTok3DS.3dsx">
     Download the 3DSX
-    <small>189 KB &middot; for the Homebrew Launcher</small>
-  </a>
-  <a class="btn secondary" href="live.html">
-    Real posts on a phone or a PC
-    <small>Not on the 3DS: its browser cannot play TikTok video</small>
+    <small>517 KB &middot; for the Homebrew Launcher</small>
   </a>
 
   <h2>How to install</h2>
   <ol>
     <li>Remove the old copy first: FBI, Titles, TikTok 3DS, Delete.</li>
-    <li>Open FBI and go to Remote Install, then Scan QR Code.</li>
+    <li>Open FBI, go to Remote Install, then Scan QR Code.</li>
     <li>Point the 3DS camera at the code above.</li>
     <li>Pick Install and delete CIA. The icon shows on the Home Menu.</li>
   </ol>
 
+  <h2>Real video from your phone</h2>
+  <ol>
+    <li>In the feed, press <b>L</b>. The bottom screen shows an address like
+      <code>http://192.168.1.42:8080/</code>.</li>
+    <li>Put that address in your phone browser. The 3DS sends the page itself, so
+      the phone needs no app.</li>
+    <li>Pick a video in the page, then press Play on the 3DS.</li>
+  </ol>
+  <p class="scantext">The phone turns the video into small pictures and sends them
+    over Wi-Fi. The 3DS shows the pictures.</p>
+
   <div class="warn">
-    Version 1.4: the 18 posts are real rows from the Hugging Face dataset
-    datasocial/tiktok-5.6B-videos. Captions, likes, comments, shares and clip length are the real
-    numbers from that file. The picture is still drawn on the 3DS, because the console has no video
-    decoder. The 3DS browser cannot play those clips either, so the app uses no browser and
-    draws every picture itself. Press SELECT for a search box. If the sound chip does not start, the
-    bottom screen says
-    what to do: Rosalina (L + Down + Select), Miscellaneous options, Dump DSP firmware.
+    The 3DS has no video decoder. The phone does the hard work, so the clip on the
+    console is not smooth. Use clips up to about 15 seconds. Keep the page open and
+    press B to go back to the feed.
+  </div>
+
+  <div class="warn">
+    The 18 posts in the feed are real rows from the Hugging Face dataset
+    datasocial/tiktok-5.6B-videos: captions, likes, comments, shares and clip
+    length are the real numbers. Press SELECT for a search box. If the sound chip
+    does not start, the bottom screen says what to do: Rosalina (L + Down +
+    Select), Miscellaneous options, Dump DSP firmware.
   </div>
 
   <footer>
