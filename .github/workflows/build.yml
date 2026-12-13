@@ -43,14 +43,14 @@ jobs:
       - name: attach builds to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: TikTok 3DS 1.1
+          tag_name: v1.2.0
+          name: TikTok 3DS 1.2
           body: |
-            Version 1.1 fixes the scrambled picture.
+            Version 1.2 fixes the stop after the test frame.
 
-            - The app writes into the 3DS framebuffer the way the hardware expects: the screens are stored sideways, so each screen column goes into one buffer row.
-            - The audio service (ndsp:) is now in the app permissions, and sound is skipped when the service is not there.
-            - The package version is 1.1.
+            - Sound now starts in its own thread. A slow or silent sound chip can no longer stop the picture.
+            - The screen shows each start step, so a stop point is easy to see: screen test 3, step 1, step 2.
+            - Package version 1.2.
 
             Install: FBI -> Remote Install -> Scan QR Code, or copy the 3DSX to /3ds/.
           fail_on_unmatched_files: true
