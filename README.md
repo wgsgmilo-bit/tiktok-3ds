@@ -16,8 +16,10 @@ The feed changes quality on its own and buffers slowly. That is on purpose: this
 
 Main build: **TikTok3DS.cia**
 
+The QR code is on the project page: <https://wgsgmilo-bit.github.io/tiktok-3ds/>
+
 1. Open FBI on the 3DS, then `Remote Install` -> `Scan QR Code`.
-2. Scan [docs/qr-cia.png](docs/qr-cia.png), or type this address:
+2. Scan the code on that page, or type this address:
 
    ```
    https://github.com/wsgmilo-bit/tiktok-3ds/releases/latest/download/TikTok3DS.cia
@@ -47,19 +49,24 @@ The build is unsigned. Use a CFW that allows unsigned titles, such as Luma3DS.
 
 Likes, comments and shares are numbers on the screen. You cannot post, like or share. The build is a viewer, not a client.
 
+One clip loads at a time. The screen shows "Loading video N of M" and starts when the clip is ready.
+
 ## What is inside
 
-- `source/main.c`: libctru entry point, screen buffers, input, audio triggers.
+- `source/main.c`: libctru entry point, screen buffers, the sideways framebuffer copy, input, audio triggers.
 - `source/app.c`: feed data, the simulated network, every screen.
 - `source/draw.c`: software drawing (rects, circles, text, icons).
 - `source/logo3d.c`: software 3D rasteriser for the extruded note, with a depth buffer.
-- `source/sound.c`: small synthesiser. It builds the start-up chime and the click sounds at boot, so there are no audio files to load.
+- `source/sound.c`: small synthesiser. It builds the start-up chime and the click sounds at boot, so there are no audio files to load. Sound is skipped when the app has no audio service.
 - `tools/gen_assets.py`: cuts the note outline, writes the icons, the banner image, the banner sound, the 3D mesh and the font table.
+- `tools/make_rsf.sh`: writes the makerom description, including the audio service the app needs.
 - `tools/preview.c`: runs the same app code on a PC and writes PPM frames. That is how the screenshots were made.
 
 Video "playback" is a set of animated scenes drawn by the CPU, one per post. Real clips are not downloaded or decoded.
 
 The simulated connection runs at about 205 kbps. A 240p stream needs 340 kbps, so the buffer drains. Auto quality drops to 144p to keep playing, then climbs back to 240p, then drops again.
+
+If the app stops, it writes the last start-up step to `/3ds/TikTok3DS-log.txt` on the SD card.
 
 ## Build
 
@@ -75,6 +82,8 @@ make cia        # installable build only
 ```
 
 The art is generated: `make` runs `tools/gen_assets.py` if `source/logo_mesh.h` is missing. That script needs Python 3 with `pillow`, `numpy`, `opencv-python-headless` and `mapbox_earcut`. It also needs network access the first time, to fetch the note outline and the 8x8 font.
+
+GitHub Actions builds both files on every push and attaches them to the release.
 
 Preview on a PC:
 
