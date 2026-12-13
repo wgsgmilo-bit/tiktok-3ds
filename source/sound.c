@@ -115,6 +115,10 @@ static void play(int ch, int nsamples, int volume) {
 }
 
 void sound_init(void) {
+    // only ask for the audio service if this app is allowed to use it
+    Handle probe;
+    if (R_FAILED(srvGetServiceHandle(&probe, "ndsp:"))) return;
+    svcCloseHandle(probe);
     if (R_FAILED(ndspInit())) return;
     ndspSetOutputMode(NDSP_OUTPUT_STEREO);
     static const float mix[12] = { 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
