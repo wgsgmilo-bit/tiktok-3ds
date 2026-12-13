@@ -6,6 +6,7 @@
 #include "app.h"
 #include "sound.h"
 #include "draw.h"
+#include "search.h"
 
 static uint16_t top_px[400 * 240];
 static uint16_t bot_px[320 * 240];
@@ -57,8 +58,17 @@ static volatile int sound_up;
 // thread, so the picture and the buttons keep working either way.
 static void sound_thread(void *arg) {
     (void)arg;
-    sound_init();
-    sound_up = 1;
+    sound_up = sound_init();
+}
+
+// Shown when the sound chip did not start: the DSP firmware dump is missing.
+static void draw_sound_hint(Canvas *c) {
+    int y = c->h - 46;
+    c_rect_blend(c, 0, y, c->w, 46, C_BLACK, 215);
+    c_text(c, 8, y + 4, "No sound? Turn it on once:", C_PINK, 1);
+    c_text(c, 8, y + 15, "Rosalina: L + Down + Select", C_WHITE, 1);
+    c_text(c, 8, y + 26, "Misc. options -> Dump DSP firmware", C_WHITE, 1);
+    c_text(c, 8, y + 37, "Then open this app again.", C_GREY, 1);
 }
 
 static void present(const Canvas *top, const Canvas *bot) {
@@ -124,6 +134,12 @@ int main(int argc, char **argv) {
         u32 down = hidKeysDown();
         if (down & KEY_START) break;
 
+        if (down & KEY_SELECT) search_posts(&app);
+
+        static u64 start_ms = 0;
+        if (!start_ms) start_ms = osGetTime();
+        int show_hint = !sound_up && (osGetTime() - start_ms) > 4000;
+
         Input in = { 0 };
         if (down & KEY_DUP) in.pressed |= BTN_UP;
         if (down & KEY_DDOWN) in.pressed |= BTN_DOWN;
@@ -151,6 +167,7 @@ int main(int argc, char **argv) {
 
         app_draw_top(&app, &top);
         app_draw_bottom(&app, &bot);
+        if (show_hint) draw_sound_hint(&bot);
         present(&top, &bot);
     }
 
