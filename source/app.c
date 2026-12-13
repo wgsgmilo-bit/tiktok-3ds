@@ -50,6 +50,7 @@ static void start_post(App *a, int delta) {
     a->loading = 1;
     a->load_t = 0.0f;
     a->loaded_index = -1;
+    a->ended = 0;
     toast(a, "video %d/%d - loading", a->index + 1, feed_post_count);
 }
 
@@ -130,6 +131,9 @@ void app_update(App *a, float dt) {
         return;
     }
 
+    // clip finished: hold the last frame until the user picks a new one
+    if (a->ended) return;
+
     // simulated network: narrow pipe, so 240p rarely keeps up
     a->net_kbps = 205.0f + 55.0f * sinf(a->anim * 0.37f) + 30.0f * sinf(a->anim * 1.7f);
     if (a->net_kbps < 70.0f) a->net_kbps = 70.0f;
@@ -161,22 +165,21 @@ void app_update(App *a, float dt) {
         }
     }
 
-    // quality flapping, exactly as requested: most videos change quality
+    // quality drops are reported on a timer, not on every frame
     static float flap = 0.0f;
     flap += dt;
-    if (a->quality == Q_AUTO && flap > 3.0f) {
+    if (a->quality == Q_AUTO && flap > 8.0f) {
         flap = 0.0f;
         if (a->buffer < 0.85f) {
             a->switches++;
             toast(a, "144p - high quality not available");
-        } else if (a->buffer > 1.4f && a->switches > 0) {
-            a->switches++;
-            toast(a, "back to 240p - might stall again");
+            a->shown_warning = 1;
         }
-        if (a->switches % 4 == 0) a->shown_warning = 1;
     }
 
-    if (a->t >= p->duration) start_post(a, 1);
-
-    if (a->screen != SCREEN_QUALITY) { /* menus do not stop the clock */ }
+    if (a->t >= p->duration) {
+        a->ended = 1;
+        a->t = p->duration;
+        toast(a, "end of clip - DOWN for next");
+    }
 }
