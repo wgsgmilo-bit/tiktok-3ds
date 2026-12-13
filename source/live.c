@@ -230,7 +230,7 @@ void live_draw(Canvas *c) {
 
 void live_draw_status(Canvas *c) {
     c_clear(c, C_BLACK);
-    c_text(c, 8, 8, "Live from your phone", C_WHITE, 2);
+    c_text(c, 8, 8, "Real clips from your phone", C_WHITE, 2);
     if (!S.running) {
         c_text(c, 8, 36, "Server not started.", C_PINK, 1);
         if (S.err[0]) c_text_clip(c, 8, 52, c->w - 16, S.err, C_GREY, 1);
@@ -243,16 +243,17 @@ void live_draw_status(Canvas *c) {
     c_round_rect(c, 8, 48, c->w - 16, 26, 6, C_DARK);
     c_outline(c, 8, 48, c->w - 16, 26, 6, C_CYAN);
     c_text(c, 16, 56, S.url, C_CYAN, 2);
-    c_text(c, 8, 84, "1. Pick a video in the page.", C_WHITE, 1);
-    c_text(c, 8, 98, "2. Press Play on the 3DS.", C_WHITE, 1);
-    c_text(c, 8, 112, "3. The phone sends pictures.", C_WHITE, 1);
-    c_text(c, 8, 132, "The phone does the hard work.", C_GREY, 1);
-    c_text(c, 8, 146, "The 3DS only shows pictures,", C_GREY, 1);
-    c_text(c, 8, 160, "so the clip is not smooth.", C_GREY, 1);
+    c_text(c, 8, 84, "1. Type the address in the page", C_WHITE, 1);
+    c_text(c, 8, 98, "   or in the Android app.", C_WHITE, 1);
+    c_text(c, 8, 112, "2. Press Play. The phone gets", C_WHITE, 1);
+    c_text(c, 8, 126, "   real clips from Hugging Face.", C_WHITE, 1);
+    c_text(c, 8, 148, "The phone does the hard work.", C_GREY, 1);
+    c_text(c, 8, 160, "The 3DS only shows pictures,", C_GREY, 1);
+    c_text(c, 8, 172, "so the clip is not smooth.", C_GREY, 1);
     char buf[64];
     snprintf(buf, sizeof(buf), "pictures received: %d", S.shown);
-    c_text(c, 8, 184, buf, C_PINK, 1);
-    c_text(c, 8, 208, "B back to the feed.", C_GREY, 1);
+    c_text(c, 8, 196, buf, C_PINK, 1);
+    c_text(c, 8, 218, "B back to the feed.", C_GREY, 1);
 }
 
 // ---------------------------------------------------------------------- api
