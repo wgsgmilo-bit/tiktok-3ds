@@ -18,23 +18,29 @@ jobs:
       # and add the packaging tools that the image does not ship.
       - name: build inside the devkitARM image
         run: |
+          set -o pipefail
           docker run --rm -v "$PWD:/work" -w /work devkitpro/devkitarm:latest bash -ec '
-            pacman -Sy --noconfirm --needed base-devel cmake python python-pip unzip curl git
+            pacman-key --init > /dev/null 2>&1 || true
+            pacman-key --populate archlinux > /dev/null 2>&1 || true
+            pacman -Sy --noconfirm --needed archlinux-keyring > /dev/null 2>&1 || true
+            pacman -Su --noconfirm || true
+            pacman -S --noconfirm --needed base-devel cmake python python-pip unzip curl git
             pip install --quiet --break-system-packages pillow numpy opencv-python-headless mapbox-earcut
             curl -sSL -o /tmp/makerom.zip https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.19.0/makerom-v0.19.0-ubuntu_x86_64.zip
             unzip -o -q /tmp/makerom.zip -d /opt/makerom
             chmod +x /opt/makerom/makerom
             git clone --depth 1 https://github.com/carstene1ns/3ds-bannertool /tmp/bt
-            cmake -S /tmp/bt -B /tmp/bt/build -DCMAKE_BUILD_TYPE=Release > /dev/null
+            cmake -S /tmp/bt -B /tmp/bt/build -DCMAKE_BUILD_TYPE=Release
             cmake --build /tmp/bt/build -j2
             export PATH=/opt/makerom:/tmp/bt/build:$PATH
             python3 tools/gen_assets.py
             make
+            ls -la TikTok3DS.cia TikTok3DS.3dsx
           ' 2>&1 | tee build.log
           sudo chown -R "$USER":"$USER" .
 
-      - name: keep the build log when it fails
-        if: failure()
+      - name: keep the build log
+        if: always()
         run: |
           git config user.name ci
           git config user.email ci@users.noreply.github.com
@@ -48,6 +54,7 @@ jobs:
         with:
           tag_name: v1.0.0
           name: TikTok 3DS 1.0
+          fail_on_unmatched_files: true
           files: |
             TikTok3DS.cia
             TikTok3DS.3dsx
