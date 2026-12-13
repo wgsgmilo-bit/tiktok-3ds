@@ -46,11 +46,11 @@ jobs:
           tag_name: v1.1.0
           name: TikTok 3DS 1.1
           body: |
-            Version 1.1 fixes the picture and adds one-video-at-a-time loading.
+            Version 1.1 fixes the scrambled picture.
 
-            - The app now writes into the 3DS framebuffer the way the hardware expects (the screens are stored sideways), so the picture is no longer scrambled.
-            - One video loads at a time. The screen shows "Loading video N of M" and the clip starts only when it is ready.
-            - The audio service is added to the app permissions, and sound is skipped if the service is missing.
+            - The app writes into the 3DS framebuffer the way the hardware expects: the screens are stored sideways, so each screen column goes into one buffer row.
+            - The audio service (ndsp:) is now in the app permissions, and sound is skipped when the service is not there.
+            - The package version is 1.1.
 
             Install: FBI -> Remote Install -> Scan QR Code, or copy the 3DSX to /3ds/.
           fail_on_unmatched_files: true
