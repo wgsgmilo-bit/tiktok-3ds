@@ -40,6 +40,27 @@ static uint16_t *lock_fb(gfxScreen_t screen, gfx3dSide_t side) {
     return fb;
 }
 
+static void present(const Canvas *top, const Canvas *bot);
+
+// Write the name of the next step on both screens. If the app stops, the last
+// label stays visible, so the fault point can be seen without the log file.
+static void step(const Canvas *top, const Canvas *bot, const char *label) {
+    Canvas t = *top, b = *bot;
+    c_text_center(&t, 200, 150, label, C_GREY, 1);
+    c_text_center(&b, 160, 130, label, C_GREY, 1);
+    present(&t, &b);
+}
+
+static volatile int sound_up;
+
+// The DSP can take a long time, or never answer. Do the sound work in its own
+// thread, so the picture and the buttons keep working either way.
+static void sound_thread(void *arg) {
+    (void)arg;
+    sound_init();
+    sound_up = 1;
+}
+
 static void present(const Canvas *top, const Canvas *bot) {
     uint16_t *tfb = lock_fb(GFX_TOP, GFX_LEFT);
     uint16_t *bfb = lock_fb(GFX_BOTTOM, GFX_LEFT);
@@ -70,28 +91,35 @@ int main(int argc, char **argv) {
     // plain frame first: if the screen stays black, the fault is here
     c_clear(&top, rgb565(10, 10, 12));
     c_text_center(&top, 200, 96, "TikTok 3DS", C_WHITE, 2);
-    c_text_center(&top, 200, 120, "screen test", C_CYAN, 1);
+    c_text_center(&top, 200, 120, "screen test 3", C_CYAN, 1);
     c_clear(&bot, rgb565(10, 10, 12));
     c_text_center(&bot, 160, 100, "starting up", C_GREY, 1);
     present(&top, &bot);
     log_step("test frame ok");
 
-    sound_init();
-    log_step("sound ok");
-
+    step(&top, &bot, "step 1: app init");
     app_init(&app, &top);
+    log_step("app init ok");
+
+    step(&top, &bot, "step 2: first frame");
     app_draw_top(&app, &top);
     app_draw_bottom(&app, &bot);
     present(&top, &bot);
     log_step("app frame ok");
 
-    sound_boot_chime();
+    threadCreate(sound_thread, NULL, 32 * 1024, 0x30, -2, true);
+    log_step("sound thread started");
 
     u64 last = osGetTime();
     int last_index = -1;
     int last_screen = app.screen;
 
     while (aptMainLoop()) {
+        static int chimed = 0;
+        if (!chimed && sound_up) {
+            sound_boot_chime();
+            chimed = 1;
+        }
         hidScanInput();
         u32 down = hidKeysDown();
         if (down & KEY_START) break;
