@@ -1,5 +1,6 @@
 #include "app.h"
 #include "feed.h"
+#include "live.h"
 #include "logo_img.h"
 #include "draw.h"
 #include <math.h>
@@ -226,6 +227,7 @@ void app_draw_top(App *a, Canvas *c) {
     case SCREEN_COMMENTS:
     case SCREEN_QUALITY:
     case SCREEN_DETAILS: app_draw_menu(a, c); break;
+    case SCREEN_LIVE: live_draw(c); break;
     default: draw_feed_top(a, c); break;
     }
 }
