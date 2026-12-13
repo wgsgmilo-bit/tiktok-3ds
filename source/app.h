@@ -11,12 +11,13 @@
 #define BTN_X     0x040
 #define BTN_Y     0x080
 #define BTN_START 0x100
+#define BTN_L     0x200
 
 typedef struct {
     unsigned pressed;   // BTN_* bits, this frame
 } Input;
 
-enum { SCREEN_BOOT = 0, SCREEN_FEED, SCREEN_COMMENTS, SCREEN_QUALITY, SCREEN_DETAILS };
+enum { SCREEN_BOOT = 0, SCREEN_FEED, SCREEN_COMMENTS, SCREEN_QUALITY, SCREEN_DETAILS, SCREEN_LIVE };
 
 enum { Q_240 = 0, Q_144 = 1, Q_AUTO = 2 };
 
