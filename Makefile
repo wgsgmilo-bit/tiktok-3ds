@@ -18,7 +18,7 @@ LDFLAGS   := -g -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -specs=3d
 LDFLAGS   += -L$(DEVKITPRO)/libctru/lib
 LIBS      := -lctru -lm
 
-SOURCES   := source/main.c source/app.c source/draw.c source/logo3d.c source/sound.c
+SOURCES   := source/main.c source/app.c source/draw.c source/logo3d.c source/sound.c source/search.c
 OBJECTS   := $(patsubst source/%.c,$(BUILD)/%.o,$(SOURCES))
 
 ICON      := gfx/icon48.png
@@ -62,7 +62,7 @@ $(TARGET).3dsx: $(TARGET).elf $(TARGET).smdh
 
 $(TARGET).cia: $(TARGET).elf $(TARGET).smdh $(BANNER) $(RSF)
 	makerom -f cia -o $@ -target t -exefslogo -elf $(TARGET).elf -icon $(TARGET).smdh \
-		-banner $(BANNER) -rsf $(RSF) -major 1 -minor 2 -micro 0
+		-banner $(BANNER) -rsf $(RSF) -major 1 -minor 3 -micro 0
 
 assets:
 	python3 tools/gen_assets.py
