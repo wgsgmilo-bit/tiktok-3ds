@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok 3DS - QR code and download</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 28px 18px 48px; background: #000; color: #f2f2f2;
+         font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         display: flex; flex-direction: column; align-items: center; }
+  .wrap { width: 100%; max-width: 520px; }
+  h1 { font-size: 26px; margin: 4px 0 2px; text-align: center; letter-spacing: -.4px; }
+  .sub { text-align: center; color: #9a9a9a; margin: 0 0 18px; font-size: 14px; }
+  .qrbox { background: #fff; border-radius: 14px; padding: 14px; margin: 0 auto 10px;
+           width: 100%; max-width: 340px; }
+  .qrbox img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .scantext { text-align: center; font-size: 15px; margin: 0 0 22px; }
+  .scantext b { color: #fe2c55; }
+  a.btn { display: block; padding: 15px 18px; border-radius: 12px; text-decoration: none;
+          font-weight: 700; text-align: center; margin-bottom: 12px; font-size: 16px; }
+  .primary { background: #fe2c55; color: #fff; }
+  .secondary { background: #161616; color: #fff; border: 1px solid #2c2c2c; }
+  a.btn small { display: block; font-weight: 400; font-size: 12px; opacity: .8; margin-top: 3px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: #8b8b8b;
+       margin: 28px 0 10px; }
+  ol { margin: 0; padding-left: 20px; color: #d8d8d8; }
+  ol li { margin-bottom: 8px; }
+  .warn { margin-top: 22px; padding: 12px 14px; border-radius: 10px; background: #1b1205;
+          border: 1px solid #4a3410; color: #ffcf7a; font-size: 14px; }
+  footer { margin-top: 26px; font-size: 12px; color: #6f6f6f; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>TikTok 3DS</h1>
+  <p class="sub">Version 1.1 &middot; Nintendo 3DS homebrew &middot; by wsgmilo-bit</p>
+
+  <div class="qrbox"><img src="qr-cia.png" alt="QR code for the CIA download"></div>
+  <p class="scantext">Scan this with <b>FBI</b> &rarr; Remote Install &rarr; Scan QR Code</p>
+
+  <a class="btn primary" href="https://github.com/wgsgmilo-bit/tiktok-3ds/releases/latest/download/TikTok3DS.cia">
+    Download the CIA
+    <small>291 KB &middot; main file &middot; install with FBI</small>
+  </a>
+  <a class="btn secondary" href="https://github.com/wgsgmilo-bit/tiktok-3ds/releases/latest/download/TikTok3DS.3dsx">
+    Download the 3DSX
+    <small>180 KB &middot; for the Homebrew Launcher</small>
+  </a>
+
+  <h2>How to install</h2>
+  <ol>
+    <li>Remove the old copy first: FBI, Titles, TikTok 3DS, Delete.</li>
+    <li>Open FBI, go to Remote Install, then Scan QR Code.</li>
+    <li>Point the 3DS camera at the code above.</li>
+    <li>Pick Install and delete CIA. The icon shows on the Home Menu.</li>
+  </ol>
+
+  <div class="warn">
+    Test build: the app shows a plain screen test frame first, then the app. If the screen stays
+    black, the picture setup is the fault. Some videos in high quality may not be available, and the
+    feed changes quality on its own, slowly, on purpose. Likes, comments and shares are numbers only.
+  </div>
+
+  <footer>
+    Made by wsgmilo-bit. Not affiliated with TikTok or ByteDance.
+  </footer>
+</div>
+</body>
+</html>
