@@ -9,3 +9,6 @@ void live_update(float dt);
 void live_draw(Canvas *c);
 void live_draw_status(Canvas *c);
 const char *live_url(void);
+int live_is_running(void);
+int live_is_starting(void);
+void live_autostart(void);

@@ -63,7 +63,7 @@ $(TARGET).3dsx: $(TARGET).elf $(TARGET).smdh
 
 $(TARGET).cia: $(TARGET).elf $(TARGET).smdh $(BANNER) $(RSF)
 	makerom -f cia -o $@ -target t -exefslogo -elf $(TARGET).elf -icon $(TARGET).smdh \
-		-banner $(BANNER) -rsf $(RSF) -major 1 -minor 7 -micro 0
+		-banner $(BANNER) -rsf $(RSF) -major 1 -minor 8 -micro 0
 
 assets:
 	python3 tools/gen_assets.py
