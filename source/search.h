@@ -1,4 +1,4 @@
-# On-screen search for the feed. Opens the 3DS keyboard, finds the first post
+// On-screen search for the feed. Opens the 3DS keyboard, finds the first post
 // whose author or caption holds the text, and jumps to it.
 #pragma once
 #include "app.h"
