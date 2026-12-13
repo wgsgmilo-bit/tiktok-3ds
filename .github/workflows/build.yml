@@ -60,3 +60,7 @@ jobs:
             The feed still uses real rows from the dataset datasocial/tiktok-5.6B-videos, and it no longer jumps to the next clip by itself: a card says end of clip, press DOWN.
 
             Package version 1.6.
+          fail_on_unmatched_files: true
+          files: |
+            TikTok3DS.cia
+            TikTok3DS.3dsx
