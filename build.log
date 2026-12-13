@@ -1,9 +1,9 @@
 Unable to find image 'devkitpro/devkitarm:latest' locally
 latest: Pulling from devkitpro/devkitarm
+3c5026e520ae: Pulling fs layer
 74701f26999d: Pulling fs layer
 59e22667830b: Pulling fs layer
 ea5d3216df1f: Pulling fs layer
-3c5026e520ae: Pulling fs layer
 956ab3702a6f: Download complete
 ea5d3216df1f: Download complete
 59e22667830b: Download complete
@@ -16,10 +16,9 @@ ea5d3216df1f: Pull complete
 Digest: sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
 Status: Downloaded newer image for devkitpro/devkitarm:latest
 --- env ---
-Linux 4ed26daaed4d 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+Linux 70f9189c93d0 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 x86_64 GNU/Linux
 Python 3.11.2
 cmake version 3.31.6
---- apt ---
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 21137 files and directories currently installed.)
 Preparing to unpack .../0-python3.11_3.11.2-6+deb12u9_amd64.deb ...
 Unpacking python3.11 (3.11.2-6+deb12u9) over (3.11.2-6+deb12u6) ...
@@ -108,27 +107,26 @@ Setting up libpython3-dev:amd64 (3.11.2-1+b1) ...
 Setting up python3.11-dev (3.11.2-6+deb12u9) ...
 Setting up python3-dev (3.11.2-1+b1) ...
 Processing triggers for libc-bin (2.36-9+deb12u10) ...
---- pip ---
 Collecting pillow
   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 66.9 MB/s eta 0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 37.1 MB/s eta 0:00:00
 Collecting numpy
   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 123.2 MB/s eta 0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 110.4 MB/s eta 0:00:00
 Collecting opencv-python-headless
   Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl (63.7 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.7/63.7 MB 48.5 MB/s eta 0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.7/63.7 MB 75.6 MB/s eta 0:00:00
 Collecting mapbox-earcut
   Downloading mapbox_earcut-2.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (77 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.3/77.3 kB 40.3 MB/s eta 0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.3/77.3 kB 66.5 MB/s eta 0:00:00
 Installing collected packages: pillow, numpy, opencv-python-headless, mapbox-earcut
 Successfully installed mapbox-earcut-2.1.0 numpy-2.4.6 opencv-python-headless-5.1.0.95 pillow-13.0.0
 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
 --- makerom ---
 --- bannertool ---
 Cloning into '/tmp/bt'...
+[  7%] Building CXX object CMakeFiles/stb_image.dir/source/pc/stb_image.cpp.o
 [ 14%] Building CXX object CMakeFiles/stb_vorbis.dir/source/pc/stb_vorbis.cpp.o
-[ 14%] Building CXX object CMakeFiles/stb_image.dir/source/pc/stb_image.cpp.o
 [ 21%] Linking CXX static library libstb_vorbis.a
 [ 21%] Built target stb_vorbis
 [ 28%] Building CXX object CMakeFiles/dr_wav.dir/source/pc/dr_wav.cpp.o
@@ -137,8 +135,8 @@ Cloning into '/tmp/bt'...
 [ 35%] Built target utf_cpp
 [ 42%] Linking CXX static library libdr_wav.a
 [ 42%] Built target dr_wav
+[ 50%] Building CXX object CMakeFiles/bannertool.dir/source/log.cpp.o
 [ 57%] Building CXX object CMakeFiles/bannertool.dir/source/main.cpp.o
-[ 57%] Building CXX object CMakeFiles/bannertool.dir/source/log.cpp.o
 [ 64%] Building CXX object CMakeFiles/bannertool.dir/source/types.cpp.o
 [ 71%] Building CXX object CMakeFiles/bannertool.dir/source/utils.cpp.o
 [ 78%] Building CXX object CMakeFiles/bannertool.dir/source/3ds/cbmd.cpp.o
@@ -172,5 +170,5 @@ sh tools/make_rsf.sh
 wrote cia.rsf
 makerom -f cia -o TikTok3DS.cia -target t -exefslogo -elf TikTok3DS.elf -icon TikTok3DS.smdh \
 	-banner build/banner.bnr -rsf cia.rsf -major 1 -minor 0 -micro 0
-makerom: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by makerom)
-make: *** [Makefile:64: TikTok3DS.cia] Error 1
+-rw-r--r-- 1 root root 163960 Dec 13 02:47 TikTok3DS.3dsx
+-rw-r--r-- 1 root root 286656 Dec 13 02:47 TikTok3DS.cia
