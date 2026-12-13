@@ -23,8 +23,7 @@ static const char cast_page[] =
     "var v=document.getElementById('v'),f=document.getElementById('f'),st=document.getElementById('st');"
     "var cv=document.createElement('canvas'),cx=cv.getContext('2d'),on=false,busy=false,n=0;"
     "cv.width=400;cv.height=240;"
-    "f.onchange=function(){var u=URL.createObjectURL(f.files[0]);v.src=u;v.load();st.textContent='video loaded, press play';};
-"
+    "f.onchange=function(){var u=URL.createObjectURL(f.files[0]);v.src=u;v.load();st.textContent='video loaded, press play';};"
     "function shot(){if(!on||busy||v.readyState<2)return;busy=true;"
     "var s=Math.min(400/v.videoWidth,240/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s;"
     "cx.fillStyle='#000';cx.fillRect(0,0,400,240);cx.drawImage(v,(400-w)/2,(240-h)/2,w,h);"
