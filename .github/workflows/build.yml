@@ -43,8 +43,16 @@ jobs:
       - name: attach builds to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: TikTok 3DS 1.0
+          tag_name: v1.1.0
+          name: TikTok 3DS 1.1
+          body: |
+            Version 1.1 fixes the picture and adds one-video-at-a-time loading.
+
+            - The app now writes into the 3DS framebuffer the way the hardware expects (the screens are stored sideways), so the picture is no longer scrambled.
+            - One video loads at a time. The screen shows "Loading video N of M" and the clip starts only when it is ready.
+            - The audio service is added to the app permissions, and sound is skipped if the service is missing.
+
+            Install: FBI -> Remote Install -> Scan QR Code, or copy the 3DSX to /3ds/.
           fail_on_unmatched_files: true
           files: |
             TikTok3DS.cia
