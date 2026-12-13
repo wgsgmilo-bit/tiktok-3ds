@@ -186,6 +186,16 @@ static void draw_loading(App *a, Canvas *c, int q) {
     c_rect(c, 0, c->h - 4, w, 4, C_PINK);
 }
 
+static void draw_end(Canvas *c) {
+    int w = 220, h = 56;
+    int x = (c->w - w) / 2, y = c->h / 2 - 40;
+    c_round_rect(c, x, y, w, h, 8, rgb565(24, 24, 30));
+    c_outline(c, x, y, w, h, 8, C_PINK);
+    c_text_center(c, c->w / 2, y + 12, "end of clip", C_WHITE, 1);
+    c_text_center(c, c->w / 2, y + 28, "press DOWN for the next", C_GREY, 1);
+    c_text_center(c, c->w / 2, y + 40, "UP goes back", C_GREY, 1);
+}
+
 static void draw_feed_top(App *a, Canvas *c) {
     const Post *p = &feed_posts[a->index];
     int q = a->quality == Q_AUTO ? (a->buffer < 0.9f ? Q_144 : Q_240) : a->quality;
@@ -193,6 +203,7 @@ static void draw_feed_top(App *a, Canvas *c) {
     draw_video(c, p, a->t, a->anim);
     draw_top_chrome(a, c, p, q);
     if (a->stalled) draw_stall(a, c, q);
+    if (a->ended) draw_end(c);
     if (a->toast_t > 0) {
         int w = c_text_w(a->toast, 1) + 24;
         if (w > c->w - 16) w = c->w - 16;
