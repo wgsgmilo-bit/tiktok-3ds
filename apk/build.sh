@@ -13,16 +13,20 @@ OUT=${OUT:-/tmp/apkbuild}
 rm -rf "$OUT"
 mkdir -p "$OUT/classes"
 
+"$BT/aapt2" compile --dir res -o "$OUT/res.zip"
+
 "$BT/aapt2" link -o "$OUT/base.apk" -I "$PLAT" \
     --manifest AndroidManifest.xml \
     --min-sdk-version 21 --target-sdk-version 34 \
-    --version-code 1 --version-name 1.0
+    --version-code 3 --version-name 1.2 \
+    "$OUT/res.zip"
 
 javac -source 8 -target 8 -bootclasspath "$PLAT" -d "$OUT/classes" \
     src/com/wsgmilo/tiktok3dscast/MainActivity.java
 
+# every class file, also MainActivity$1 and the other inner classes
 "$BT/d8" --lib "$PLAT" --release --output "$OUT" \
-    "$OUT/classes/com/wsgmilo/tiktok3dscast/MainActivity.class"
+    $(find "$OUT/classes" -name '*.class')
 
 ( cd "$OUT" && zip -q -j base.apk classes.dex )
 
