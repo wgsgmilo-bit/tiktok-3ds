@@ -1,0 +1,45 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DEVKITPRO: /opt/devkitpro
+      DEVKITARM: /opt/devkitpro/devkitARM
+      PATH: /opt/devkitpro/devkitARM/bin:/opt/devkitpro/tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install devkitPro 3DS toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget gdebi-core
+          wget -q https://apt.devkitpro.org/install-devkitpro-pacman -O /tmp/install-dkp.sh
+          sudo bash /tmp/install-dkp.sh
+          sudo dkp-pacman -S --noconfirm --needed 3ds-dev
+
+      - name: install asset generator dependencies
+        run: python3 -m pip install --upgrade pip pillow numpy opencv-python-headless mapbox-earcut
+
+      - name: generate art, sound and mesh
+        run: python3 tools/gen_assets.py
+
+      - name: build 3dsx and cia
+        run: make
+
+      - name: attach builds to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: TikTok 3DS 1.0
+          files: |
+            TikTok3DS.cia
+            TikTok3DS.3dsx
