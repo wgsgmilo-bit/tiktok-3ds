@@ -5,7 +5,6 @@ A TikTok-style feed for the Nintendo 3DS. Written in C with libctru. No HTML, no
 The app opens on a spinning 3D TikTok note, then drops you into a feed you can scroll.
 
 ![boot screen](docs/01_boot.png)
-![feed](docs/02_feed.png)
 
 ## Warning
 
